@@ -9,18 +9,37 @@ require_once 'templates/header.php';
 $errors = [];
 $messages = [];
 if (isset($_POST['addUser'])) {
+
+    $first_name = $_POST['first_name'];
+    $last_name  = $_POST['last_name'];
+    $email      = $_POST['email'];
+    $password   = $_POST['password'];
     /*
         @todo On appelle addUser pour ajouter l'utilisateur
         si true a été retourné, on affiche un message "Merci pour votre inscription"
         sinon on affiche une erreur "Une erreur s'est produite lors de votre inscription"
     */
+    $result = addUser($pdo, $first_name, $last_name, $email, $password);
+
+    if ($result) {
+        // Succès → message ou redirection
+        $messages[] = "Merci pour votre inscription";
+    } else {
+        // Erreur → message d’erreur
+        $errors[] = "Une erreur s'est produite lors de votre inscription";
+    }
+
 }
 
 ?>
     <h1>Inscription</h1>
 
 
-    <?php // @todo afficher les erreurs ?>
+    <?php if (isset($error) && $error): ?>
+        <div class="alert alert-danger" role="alert">
+            Une erreur est survenue durant l'inscription
+        </div>
+    <?php endif; ?>
 
     <form method="POST">
         <div class="mb-3">

@@ -45,7 +45,7 @@ if (isset($_POST['loginUser'])) {
 ?>
     <h1>Login</h1>
 
-    <?php if (!empty($errors)): ?>
+    <?php if (isset($isAllowed) && $isAllowed === false): ?>
         
         <div class="alert alert-danger" role="alert">
             Utilisatuer ou mot de passe incorrect

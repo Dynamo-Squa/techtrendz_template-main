@@ -6,6 +6,20 @@ function addUser(PDO $pdo, string $first_name, string $last_name, string $email,
         @todo faire la requête d'insertion d'utilisateur et retourner $query->execute();
         Attention faire une requête préparer et à binder les paramètres
     */
+    $query = $pdo->prepare("
+        INSERT INTO users (first_name, last_name, email, password, role)
+        VALUES (:first_name, :last_name, :email, :password, :role)
+    ");
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+
+    $query->bindValue(':first_name', $first_name);
+    $query->bindValue(':last_name', $last_name);
+    $query->bindValue(':email', $email);
+    $query->bindValue(':password', $hash);
+    $query->bindValue(':role', $role);
+
+    return $query->execute();
+
 }
 
 function verifyUserLoginPassword(PDO $pdo, string $email, string $password)
