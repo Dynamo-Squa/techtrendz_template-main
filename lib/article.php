@@ -15,10 +15,10 @@ function getArticles(PDO $pdo, ?int $limit = null, ?int $page = null):array|bool
         @todo faire la requête de récupération des articles
         La requête sera différente selon les paramètres passés, commencer déjà juste avec la base en ignrorant les autre params
     */
+    $query = $pdo->prepare("SELECT * FROM articles ORDER BY id DESC");
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
 
-    //$query->execute();
-    //$result = $query->fetchAll(PDO::FETCH_ASSOC);
-    //return $result;
 }
 
 function getTotalArticles(PDO $pdo):int|bool
