@@ -10,7 +10,7 @@ require_once __DIR__ . "/templates/header.php";
 /*
 
 @todo décommenter ce code une fois toutes les fonctions codées
-
+*/
 if (isset($_GET['page'])) {
   $page = (int)$_GET['page'];
 } else {
@@ -22,7 +22,7 @@ $totalArticles = getTotalArticles($pdo);
 
 $totalPages = ceil($totalArticles / _ADMIN_ITEM_PER_PAGE_);
 
-*/
+
 
 ?>
 
@@ -42,42 +42,35 @@ $totalPages = ceil($totalArticles / _ADMIN_ITEM_PER_PAGE_);
     </tr>
   </thead>
   <tbody>
+    <?php foreach ($articles as $article): ?>
     <tr>
-      <th scope="row">52</th>
-      <td>Les meilleurs outils DevOps</td>
-      <td><a href="article.php?id=52">Modifier</a>
-        | <a href="article_delete.php?id=52" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">Supprimer</a></td>
+        <th scope="row"><?= $article['id'] ?></th>
+        <td><?= htmlspecialchars($article['title']) ?></td>
+        <td>
+            <a href="article.php?id=<?= $article['id'] ?>">Modifier</a>
+            |
+            <a href="article_delete.php?id=<?= $article['id'] ?>"
+               onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">
+               Supprimer
+            </a>
+        </td>
     </tr>
-    <tr>
-      <th scope="row">51</th>
-      <td>React Natives : Quelles différences par rapport à React</td>
-      <td><a href="article.php?id=51">Modifier</a>
-        | <a href="article_delete.php?id=51" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">Supprimer</a></td>
-    </tr>
-    <tr>
-      <th scope="row">50</th>
-      <td>PHP ou Python ?</td>
-      <td><a href="article.php?id=50">Modifier</a>
-        | <a href="article_delete.php?id=50" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">Supprimer</a></td>
-    </tr>
-    <tr>
-      <th scope="row">49</th>
-      <td>Article 49</td>
-      <td><a href="article.php?id=49">Modifier</a>
-        | <a href="article_delete.php?id=49" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">Supprimer</a></td>
-    </tr>
+<?php endforeach; ?>
+
   </tbody>
 </table>
 
 <!-- @todo coder la boucle foreach pour gérer les pages -->
 <nav aria-label="Page navigation example">
   <ul class="pagination">
-    <li class="page-item"><a class="page-link  active" href="?page=1">1 </a>
-    </li>
-    <li class="page-item"><a class="page-link " href="?page=2"> 2 </a>
-    </li>
-    <li class="page-item"><a class="page-link " href="?page=3">3 </a>
-    </li>
+    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+        <li class="page-item">
+            <a class="page-link <?= ($i == $page) ? 'active' : '' ?>" href="?page=<?= $i ?>">
+                <?= $i ?>
+            </a>
+        </li>
+    <?php endfor; ?>
+
   </ul>
 </nav>
 

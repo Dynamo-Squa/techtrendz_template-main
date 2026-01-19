@@ -17,18 +17,22 @@ function getArticles(PDO $pdo, ?int $limit = null, ?int $page = null):array|bool
     */
     $sql = "SELECT * FROM articles ORDER BY id DESC";
 
-    if ($limit !== null) {
-        $sql .= " LIMIT :limit";
+    
+    if ($limit !== null && $page !== null) {
+        $offset = ($page - 1) * $limit;
+        $sql .= " LIMIT :limit OFFSET :offset";
     }
 
     $query = $pdo->prepare($sql);
 
-    if ($limit !== null) {
+    if ($limit !== null && $page !== null) {
         $query->bindValue(":limit", $limit, PDO::PARAM_INT);
+        $query->bindValue(":offset", $offset, PDO::PARAM_INT);
     }
 
     $query->execute();
     return $query->fetchAll(PDO::FETCH_ASSOC);
+
 
 }
 
@@ -37,9 +41,9 @@ function getTotalArticles(PDO $pdo):int|bool
     /*
         @todo récupérer le nombre total d'article (avec COUNT)
     */
-
-    //$result = $query->fetch(PDO::FETCH_ASSOC);
-    //return $result['total'];
+    $query = $pdo->query("SELECT COUNT(*) AS total FROM articles");
+    $result = $query->fetch(PDO::FETCH_ASSOC);
+    return $result['total'];
 }
 
 function saveArticle(PDO $pdo, string $title, string $content, ?string $image, int $category_id, ?int $id = null):bool 
