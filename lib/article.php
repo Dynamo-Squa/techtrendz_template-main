@@ -15,7 +15,18 @@ function getArticles(PDO $pdo, ?int $limit = null, ?int $page = null):array|bool
         @todo faire la requête de récupération des articles
         La requête sera différente selon les paramètres passés, commencer déjà juste avec la base en ignrorant les autre params
     */
-    $query = $pdo->prepare("SELECT * FROM articles ORDER BY id DESC");
+    $sql = "SELECT * FROM articles ORDER BY id DESC";
+
+    if ($limit !== null) {
+        $sql .= " LIMIT :limit";
+    }
+
+    $query = $pdo->prepare($sql);
+
+    if ($limit !== null) {
+        $query->bindValue(":limit", $limit, PDO::PARAM_INT);
+    }
+
     $query->execute();
     return $query->fetchAll(PDO::FETCH_ASSOC);
 
